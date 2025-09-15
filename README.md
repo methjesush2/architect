@@ -2,7 +2,7 @@
 
 ## @purinton/architect [![npm version](https://img.shields.io/npm/v/@purinton/architect.svg)](https://www.npmjs.com/package/@purinton/architect)[![license](https://img.shields.io/github/license/purinton/architect.svg)](LICENSE)[![build status](https://github.com/purinton/architect/actions/workflows/nodejs.yml/badge.svg)](https://github.com/purinton/architect/actions)
 
-A modern, AI-powered Discord app for server automation and administration, built with Node.js and the [@purinton/discord](https://github.com/purinton/discord) foundation. Architect integrates the Model Context Protocol (MCP) and OpenAI for conversational, natural language server management.
+A modern, AI-powered Discord app for server automation and administration, built with Node.js and the [@purinton/discord](https://github.com/purinton/discord) foundation. Architect integrates the Model Context Protocol (MCP) and Groq for conversational, natural language server management.
 
 ---
 
@@ -61,7 +61,7 @@ A modern, AI-powered Discord app for server automation and administration, built
 
 - All configuration is handled via environment variables in the `.env` file.
 - See `.env.example` for required and optional variables.
-- The `openai.json` file configures OpenAI prompt and tool integration.
+- The `groq.json` file configures Groq prompt and model settings.
 - The `tools.json` file (or `tools.json.example`) defines available MCP tools.
 
 ## Running as a Service (systemd)

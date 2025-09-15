@@ -2,7 +2,7 @@
     "name": "@purinton/architect",
     "type": "module",
     "version": "1.0.8",
-    "description": "AI-powered Discord server automation and administration. Integrates Model Context Protocol (MCP) and OpenAI for natural language server management, built on the purinton/discord foundation.",
+    "description": "AI-powered Discord server automation and administration. Integrates Model Context Protocol (MCP) and Groq for natural language server management, built on the purinton/discord foundation.",
     "main": "architect.mjs",
     "scripts": {
         "start": "node architect.mjs",
@@ -15,7 +15,7 @@
     "keywords": [
         "discord",
         "ai",
-        "openai",
+        "groq",
         "mcp",
         "automation",
         "bot",
@@ -47,7 +47,7 @@
         "@purinton/discord": "^1.0.14",
         "@purinton/mcp-server": "^1.0.22",
         "@purinton/mysql": "^1.0.10",
-        "@purinton/openai": "^1.0.2",
+        "groq-sdk": "^0.7.0",
         "dotenv": "^17.2.0"
     }
 }

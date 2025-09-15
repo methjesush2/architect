@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 import 'dotenv/config';
 import { createDb } from '@purinton/mysql';
-import { getReply } from './src/openai.mjs';
-import { createOpenAI } from '@purinton/openai';
+import { getReply, createGroq } from './src/groq.mjs';
 import { mcpServer } from '@purinton/mcp-server';
 import { createDiscord } from '@purinton/discord';
 import { log, fs, path, registerHandlers, registerSignals } from '@purinton/common';
@@ -18,9 +17,9 @@ const presence = { activities: [{ name: `🏗️ AI Admin v v${version}`, type: 
 const db = await createDb({ log });
 registerSignals({ shutdownHook: () => db.end() });
 
-const openai = await createOpenAI();
-openai.promptConfig = JSON.parse(fs.readFileSync(path(import.meta, 'openai.json')), 'utf8');
-openai.getReply = getReply;
+const groq = createGroq();
+groq.promptConfig = JSON.parse(fs.readFileSync(path(import.meta, 'groq.json')), 'utf8');
+groq.getReply = getReply;
 
 const toolsFile = path(import.meta, 'tools.json');
 if (fs.existsSync(toolsFile)) {
@@ -33,7 +32,7 @@ if (fs.existsSync(toolsFile)) {
     }
     const toolsJson = JSON.parse(toolsRaw);
     if (Array.isArray(toolsJson.tools)) {
-        openai.promptConfig.tools = toolsJson.tools;
+        groq.promptConfig.tools = toolsJson.tools;
     }
 }
 
@@ -42,7 +41,7 @@ const discord = await createDiscord({
     rootDir: path(import.meta),
     context: {
         db,
-        openai,
+        groq,
         presence,
         version
     },

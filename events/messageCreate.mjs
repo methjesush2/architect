@@ -35,7 +35,7 @@ async function processQueue(channelId) {
     }
 }
 
-export default async function ({ client, log, msg, db, openai }, message) {
+export default async function ({ client, log, msg, db, groq }, message) {
     log.debug('messageCreate', { id: message.id, message: JSON.stringify(message) });
     if (message.author.id === message.client.user.id) return;
     if (!message.guild) message.reply('Direct messages are not supported. Please use a channel in a server.');
@@ -59,11 +59,11 @@ export default async function ({ client, log, msg, db, openai }, message) {
                 typingInterval = null;
             }, 180000); // 3 minutes
             const messages = await message.channel.messages.fetch({ limit: 100 });
-            const replyObj = await openai.getReply(log, db, openai, client.user.id, message.guild, message.channel, messages);
+            const replyObj = await groq.getReply(log, db, groq, client.user.id, message.guild, message.channel, messages);
             if (typingInterval) clearInterval(typingInterval);
             if (typingTimeout) clearTimeout(typingTimeout);
             if (!replyObj || !replyObj.text) {
-                log.error('Failed to get a reply from OpenAI.');
+                log.error('Failed to get a reply from Groq.');
                 return message.reply('An error occurred while processing your request. Please try again later.');
             }
             // Always split text reply
